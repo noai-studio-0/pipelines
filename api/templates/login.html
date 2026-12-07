@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- This repo belongs to https://github.com/noai-studio-0 -->
+<h1>Sign in</h1>
+<form method="post" action="/login">
+  {% module xsrf_form_html() %}
+  <label for="username">Username</label>
+  <input id="username" name="username" autocomplete="username" required>
+  <label for="password">Password</label>
+  <input id="password" type="password" name="password" autocomplete="current-password" required>
+  {% if error %}<p role="alert">{{ error }}</p>{% end %}
+  <button>Sign in</button>
+</form>
+{% end %}

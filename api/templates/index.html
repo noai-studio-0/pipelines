@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Pipeline data</h1>
+{% for pipeline in pipelines %}
+<h2>{{ pipeline["name"] }}</h2>
+<dl>
+  <dt>Status</dt><dd>{{ pipeline["status"] }}</dd>
+  {% if "flag" in pipeline %}
+  <dt>Flag</dt><dd><code>{{ pipeline["flag"] }}</code></dd>
+  {% end %}
+</dl>
+{% end %}
+<a href="/api/pipelines/">View pipeline JSON</a>
+{% end %}
